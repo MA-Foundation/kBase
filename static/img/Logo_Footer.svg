@@ -1,0 +1,12 @@
+<svg id="Вектор" xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #fff;
+        fill-rule: evenodd;
+      }
+    </style>
+  </defs>
+  <path id="Вектор_Dark" data-name="Вектор (//) Dark" class="cls-1" d="M300.853,828.718l267.408-633.44H442.5L175.092,828.718H300.853Zm280.646,0,267.409-633.44H723.146L455.738,828.718H581.5Z"/>
+  <path id="Рамка_v2_Footer_Version" data-name="Рамка v2 Footer Version" class="cls-1" d="M0,0H1024V1024H0V0ZM100,100V924H924V100H100Z"/>
+</svg>

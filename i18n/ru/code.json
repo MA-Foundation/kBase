@@ -1,0 +1,14 @@
+{
+  "theme.colorToggle.ariaLabel": {
+    "message": "Переключить тему (сейчас: {mode})"
+  },
+  "theme.colorToggle.ariaLabel.mode.system": {
+    "message": "Системный тема"
+  },
+  "theme.colorToggle.ariaLabel.mode.light": {
+    "message": "Светлая тема"
+  },
+  "theme.colorToggle.ariaLabel.mode.dark": {
+    "message": "Тёмная тема"
+  }
+}

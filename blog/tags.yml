@@ -1,0 +1,24 @@
+important:
+  label: Важное
+  permalink: /important
+  description: Важные новости, на которые стоит обратить внимание.
+
+urgently:
+  label: Срочно!
+  permalink: /urgently
+  description: Срочные новости, на которые все обязаны обратить своё внимание.
+
+bug_fix:
+  label: Баг-Фикс
+  permalink: /bug_fix
+  description: Новости с сообщением об устранении каких-либо багов, ошибок и недоработок.
+
+christmas:
+  label: Рождество
+  permalink: /сhristmas
+  description: Поздравление с Рождеством (католическим или православным).
+
+new_year_2027:
+  label: Новый 2027 год
+  permalink: /new_year_2027
+  description: Поздравление с Новым 2027 годом.
