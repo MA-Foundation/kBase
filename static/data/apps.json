@@ -1,0 +1,59 @@
+{
+  "categories": [
+    {"id": "programs", "label": "Программы"},
+    {"id": "games", "label": "Игры"}
+  ],
+  "items": [
+    {
+      "id": "zed",
+      "categoryId": "programs",
+      "name": "Zed",
+      "description": "Быстрый минималистичный редактор кода на Rust с встроенным LSP, AI-ассистентом и совместной работой.",
+      "icon": {
+        "light": "https://thesvg.org/icons/zedindustries/dark.svg",
+        "dark": "https://thesvg.org/icons/zedindustries/light.svg"
+      },
+      "platforms": ["macOS", "Linux", "Windows"],
+      "license": "GPL-3.0 / Apache-2.0",
+      "tags": ["редактор", "rust", "ide"],
+      "url": "https://zed.dev/",
+      "addedAt": "2026-12-20"
+    },
+    {
+      "id": "obsidian",
+      "categoryId": "programs",
+      "name": "Obsidian",
+      "description": "Локальная база заметок на базе Markdown-файлов с графом связей, плагинами и полным контролем над данными.",
+      "icon": "https://thesvg.org/icons/obsidian/default.svg",
+      "platforms": ["Windows", "macOS", "Linux"],
+      "license": "Freeware",
+      "tags": ["заметки", "markdown", "pkm"],
+      "url": "https://obsidian.md/",
+      "addedAt": "2026-12-21"
+    },
+    {
+      "id": "factorio",
+      "categoryId": "games",
+      "name": "Factorio",
+      "description": "Инженерная песочница про автоматизацию производственных цепочек, логистику поездов и оптимизацию фабрик.",
+      "icon": "https://thesvg.org/icons/steam/default.svg",
+      "platforms": ["Windows", "Linux", "macOS"],
+      "license": "Коммерческая",
+      "tags": ["автоматизация", "стратегия", "песочница"],
+      "url": "https://www.factorio.com/",
+      "addedAt": "2026-12-22"
+    },
+    {
+      "id": "balatro",
+      "categoryId": "games",
+      "name": "Balatro",
+      "description": "Покерный карточный рогалик, построенный на синергии джокеров, модификаторов колоды и комбинаторике.",
+      "icon": "https://thesvg.org/icons/steam/default.svg",
+      "platforms": ["Windows", "macOS", "Linux"],
+      "license": "Коммерческая",
+      "tags": ["roguelike", "карточная", "инди"],
+      "url": "https://www.playbalatro.com/",
+      "addedAt": "2026-12-24"
+    }
+  ]
+}

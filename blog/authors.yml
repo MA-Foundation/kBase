@@ -1,0 +1,22 @@
+antons2000:
+  name: AntonS2000
+  title: Co-Founder of MA™ Foundation Company, Programmer
+  url: https://t.me/AntonS2000
+  image_url: /img/authors/AntonS2000.png
+  page: true
+  socials:
+    telegram: https://t.me/AntonS2000
+    github: AntonS2000
+    newsletter: https://maf.us.ci
+
+moskvich2020:
+  name: Moskvich2020
+  title: Co-Founder of MA™ Foundation Company, Programmer
+  url: https://t.me/Moskvich2020
+  image_url: /img/authors/Moskvich2020.jpg
+  page:
+    permalink: '/all-moskvich2020-articles'
+  socials:
+    telegram: https://t.me/Moskvich2020
+    github: Moskvich2020
+    newsletter: https://maf.us.ci

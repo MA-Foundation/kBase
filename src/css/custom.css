@@ -1,0 +1,1165 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,600;1,500;1,600;1,700&display=swap');
+@import 'katex/dist/katex.min.css';
+
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+@custom-variant dark (&:is([data-theme="dark"] *));
+
+/* =========================================================
+   ГЛАВНЫЕ НАСТРОЙКИ ШРИФТОВ TAILWIND И ВСЕГО САЙТА
+   ========================================================= */
+@theme {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-serif: 'IBM Plex Serif', Georgia, serif;
+  --font-display: 'Playfair Display', Georgia, serif;
+}
+
+:root {
+  /* Базовые шрифты Docusaurus (текст статей, заголовки в доках, код) */
+  --ifm-font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ifm-heading-font-family: 'IBM Plex Serif', Georgia, serif;
+  --ifm-font-family-monospace: 'JetBrains Mono', monospace;
+
+  /* 0px — строго острые углы везде */
+  --ifm-global-radius: 0px;
+  --ifm-button-border-radius: 0px;
+  --ifm-card-border-radius: 0px;
+  --ifm-code-border-radius: 0px;
+  --ifm-alert-border-radius: 0px;
+  --ifm-pagination-nav-border-radius: 0px;
+
+  /* Главный цвет базы — зелёный */
+  --ifm-background-color: #F3F5F7;
+  --ifm-background-surface-color: #FFFFFF;
+  --ifm-navbar-background-color: rgba(243, 245, 247, 0.58);
+  --ifm-color-primary: #15803D;
+  --ifm-color-primary-dark: #166534;
+  --ifm-color-primary-darker: #14532D;
+  --ifm-color-primary-darkest: #052E16;
+  --ifm-color-primary-light: #16A34A;
+  --ifm-color-primary-lighter: #22C55E;
+  --ifm-color-primary-lightest: #4ADE80;
+
+  --kb-frame-width: 1500px;
+  --kb-bg: #F3F5F7;
+  --kb-surface: #FFFFFF;
+  --kb-surface-muted: #E9EEF2;
+  --kb-grid: rgba(15, 23, 42, 0.11);
+  --kb-grid-strong: rgba(15, 23, 42, 0.22);
+  --kb-text: #0F172A;
+  --kb-muted: #5A6475;
+  --kb-accent: #15803D;
+  --kb-accent-hover: #166534;
+  --kb-btn-bg: #15803D;
+  --kb-btn-hover: #166534;
+
+  /* Салатовый для виджета "Этот день в истории IT" */
+  --kb-lime-bg: #E6F8D8;
+  --kb-lime-border: #A3DC7E;
+  --kb-lime-text: #143B10;
+  --kb-lime-badge: #CFF2B6;
+
+  --search-local-modal-width: 100%;
+  --search-local-highlight-color: #15803D;
+}
+
+/* ВАЖНО: html[data-theme='dark'] перебивает стандартный #1B1B1D от Infima */
+html[data-theme='dark'] {
+  --ifm-background-color: #090A0C;
+  --ifm-background-surface-color: #101216;
+  --ifm-navbar-background-color: rgba(9, 10, 12, 0.55);
+  --ifm-color-primary: #22C55E;
+  --ifm-color-primary-dark: #16A34A;
+  --ifm-color-primary-darker: #15803D;
+  --ifm-color-primary-darkest: #14532D;
+  --ifm-color-primary-light: #4ADE80;
+  --ifm-color-primary-lighter: #86EFAC;
+  --ifm-color-primary-lightest: #BBF7D0;
+
+  --kb-bg: #090A0C;
+  --kb-surface: #101216;
+  --kb-surface-muted: #161920;
+  --kb-grid: rgba(255, 255, 255, 0.1);
+  --kb-grid-strong: rgba(255, 255, 255, 0.22);
+  --kb-text: #F4F5F7;
+  --kb-muted: #8B93A1;
+  --kb-accent: #4ADE80;
+  --kb-accent-hover: #22C55E;
+  --kb-btn-bg: #16A34A;
+  --kb-btn-hover: #15803D;
+
+  --kb-lime-bg: #132814;
+  --kb-lime-border: #2C6228;
+  --kb-lime-text: #D7F9C8;
+  --kb-lime-badge: #1D3D1C;
+
+  --search-local-highlight-color: #4ADE80;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--ifm-background-color);
+  color: var(--kb-text);
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Единый фон для всех обёрток Docusaurus (документация, блог, страницы) */
+html[data-theme='dark'],
+html[data-theme='dark'] body,
+html[data-theme='dark'] #__docusaurus,
+html[data-theme='dark'] .main-wrapper {
+  background-color: #090A0C;
+}
+
+.kb-home h1,
+.kb-home h2,
+.kb-home h3,
+.kb-home p {
+  margin: 0;
+}
+
+/* Острые углы во всём Docusaurus */
+.navbar,
+.navbar__link,
+.navbar-sidebar,
+.dropdown__menu,
+.dropdown__link,
+.menu__link,
+.menu__list-item-collapsible,
+.breadcrumbs__link,
+.badge,
+.tag,
+[class*='tag_'],
+[class*='tocCollapsible'],
+[class*='codeBlock'],
+[class*='copyButton'],
+.table-of-contents__link,
+.tabs__item,
+.button,
+.card,
+.alert,
+.pagination-nav__link,
+details,
+pre,
+code,
+input,
+select,
+textarea,
+button {
+  border-radius: 0 !important;
+}
+
+/* Шрифт IBM Plex Serif для текста в шапке (десктоп + мобильное меню) */
+.navbar,
+.navbar__title,
+.navbar__link,
+.navbar__item,
+.navbar-sidebar,
+.navbar-sidebar .menu__link {
+  font-family: 'IBM Plex Serif', Georgia, serif !important;
+}
+
+/* Клавишу Ctrl K внутри кнопки поиска оставляем моноширинной */
+.navbar kbd {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace !important;
+}
+
+/* Выраженный глассморфизм в шапке (без поломки мобильного меню) */
+.navbar {
+  background-color: transparent !important;
+  border-bottom: 1px solid var(--kb-grid);
+  box-shadow: none;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.navbar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--ifm-navbar-background-color);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+}
+
+.navbar__inner {
+  max-width: var(--kb-frame-width);
+  width: 100%;
+  margin: 0 auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  border-left: 1px solid var(--kb-grid);
+  border-right: 1px solid var(--kb-grid);
+}
+
+@media (min-width: 1024px) {
+  .navbar__inner {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+/* Квадратный логотип в шапке и выравнивание 3 колонок */
+.navbar__brand {
+  margin-right: 0;
+  gap: 0.625rem;
+  min-width: 0;
+}
+
+.navbar__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-right: 0;
+  flex-shrink: 0;
+}
+
+.navbar__logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.navbar__title {
+  white-space: nowrap;
+}
+
+.kb-navbar-inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+}
+
+.kb-navbar-left {
+  display: flex;
+  align-items: center;
+  justify-self: start;
+  min-width: 0;
+}
+
+.kb-navbar-center {
+  display: flex;
+  align-items: center;
+  justify-self: center;
+  gap: 0.25rem;
+}
+
+.kb-navbar-right {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 0.25rem;
+}
+
+@media (max-width: 996px) {
+  .kb-navbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .kb-navbar-center {
+    display: none;
+  }
+}
+
+/* Единый стиль квадратных кнопок справа (Поиск, Тема, GitHub, Discord) */
+.kb-navbar-icon-btn,
+.kb-navbar-right [class*='colorModeToggle'] {
+  width: 2.125rem;
+  height: 2.125rem;
+  flex-shrink: 0;
+}
+
+.kb-navbar-icon-btn,
+.kb-navbar-right [class*='toggleButton'] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.125rem;
+  height: 2.125rem;
+  padding: 0;
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: var(--kb-text) !important;
+  cursor: pointer;
+  text-decoration: none !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.kb-navbar-icon-btn:hover,
+.kb-navbar-right [class*='toggleButton']:hover {
+  background-color: var(--kb-surface-muted) !important;
+  border-color: var(--kb-grid-strong) !important;
+  color: var(--kb-accent) !important;
+}
+
+.kb-navbar-right [class*='toggleButton'] svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.navbar-sidebar {
+  background-color: var(--kb-surface);
+  border-right: 1px solid var(--kb-grid);
+  height: 100dvh;
+  z-index: 9999;
+}
+
+.navbar-sidebar__backdrop {
+  z-index: 9998;
+  height: 100dvh;
+}
+
+.navbar-sidebar__brand {
+  border-bottom: 1px solid var(--kb-grid);
+  box-shadow: none;
+}
+
+.main-wrapper {
+  width: 100%;
+  max-width: var(--kb-frame-width);
+  margin: 0 auto;
+  border-left: 1px solid var(--kb-grid);
+  border-right: 1px solid var(--kb-grid);
+}
+
+@media (max-width: 1520px) {
+  .navbar__inner,
+  .main-wrapper {
+    border-left: none;
+    border-right: none;
+  }
+}
+
+.footer > .container {
+  max-width: var(--kb-frame-width);
+}
+
+/* Фон Graph Paper с Hero Patterns */
+.kb-graph-paper {
+  background-color: #ffffff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%2300a503' fill-opacity='0.28'%3E%3Cpath opacity='.5' d='M96 95h4v1h-4v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9zm-1 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9z'/%3E%3Cpath d='M6 5V0H5v5H0v1h5v94h1V6h94V5H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+html[data-theme='dark'] .kb-graph-paper {
+  background-color: #090a0c;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%2322c55e' fill-opacity='0.18'%3E%3Cpath opacity='.5' d='M96 95h4v1h-4v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9zm-1 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9z'/%3E%3Cpath d='M6 5V0H5v5H0v1h5v94h1V6h94V5H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Кнопки */
+.kb-btn-primary,
+.kb-btn-primary:visited {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--kb-btn-bg);
+  color: #ffffff !important;
+  border: 1px solid var(--kb-btn-bg);
+  padding: 0.75rem 1.5rem;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.kb-btn-primary:hover {
+  background-color: var(--kb-btn-hover);
+  border-color: var(--kb-btn-hover);
+  color: #ffffff !important;
+  text-decoration: none !important;
+}
+
+.kb-btn-secondary,
+.kb-btn-secondary:visited {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--kb-surface);
+  color: var(--kb-text) !important;
+  border: 1px solid var(--kb-grid-strong);
+  padding: 0.75rem 1.5rem;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.kb-btn-secondary:hover {
+  background-color: var(--kb-surface-muted);
+  border-color: var(--kb-accent);
+  color: var(--kb-text) !important;
+  text-decoration: none !important;
+}
+
+.kb-card-link,
+.kb-card-link:visited,
+.kb-card-link:hover {
+  color: inherit !important;
+  text-decoration: none !important;
+}
+
+/* Модальный поиск: растягиваем строку и фиксируем высоту 48px, чтобы лупа не съезжала */
+.kb-search-dialog .navbar__search,
+.kb-search-dialog .navbar__search :has(> input),
+.kb-search-dialog input.navbar__search-input {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  flex: 1 1 100% !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.kb-search-dialog .navbar__search {
+  position: relative !important;
+  height: 48px !important;
+}
+
+.kb-search-dialog input.navbar__search-input {
+  height: 48px !important;
+  padding: 0 2.5rem 0 2.75rem !important;
+  font-size: 1rem !important;
+  background-color: var(--kb-surface) !important;
+  color: var(--kb-text) !important;
+  border: 1px solid var(--kb-grid-strong) !important;
+  outline: none !important;
+}
+
+.kb-search-dialog input.navbar__search-input:focus {
+  border-color: var(--kb-accent) !important;
+}
+
+/* Скрываем лишнюю подсказку "ctrl K" внутри уже открытого окна */
+.kb-search-dialog [class*='searchHintContainer'] {
+  display: none !important;
+}
+
+/* Выпадающий список результатов крепим ровно под строкой ввода */
+.kb-search-dialog [class*='dropdownMenu'] {
+  position: absolute !important;
+  top: calc(100% + 10px) !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  max-height: 55vh !important;
+  overflow-y: auto !important;
+  margin: 0 !important;
+  background-color: var(--kb-surface) !important;
+  border: 1px solid var(--kb-grid-strong) !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25) !important;
+  border-radius: 0 !important;
+  z-index: 50 !important;
+}
+
+/* Явные классы типографики главной страницы (перебивают неслоёный Infima) */
+.kb-hero-title {
+  font-family: 'Playfair Display', Georgia, serif !important;
+  font-size: clamp(3.75rem, 16vw, 15.5rem) !important;
+  line-height: 1.22 !important;
+  font-weight: 600 !important;
+  font-style: italic !important;
+  letter-spacing: -0.025em !important;
+  color: var(--kb-text);
+}
+
+.kb-hero-subtitle {
+  font-family: 'IBM Plex Serif', Georgia, serif !important;
+  font-size: 0.95rem !important;
+  line-height: 1.6 !important;
+  font-weight: 400 !important;
+  color: var(--kb-muted);
+}
+
+@media (min-width: 640px) {
+  .kb-hero-subtitle {
+    font-size: 1.125rem !important;
+  }
+}
+
+.kb-section-title {
+  font-family: 'IBM Plex Serif', Georgia, serif !important;
+  font-size: clamp(1.875rem, 3.2vw, 3rem) !important;
+  line-height: 1.15 !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--kb-text);
+}
+
+/* Монохромная таблица дорожной карты (защита от стилей таблиц Infima) */
+.kb-roadmap-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 !important;
+  display: table !important;
+}
+
+.kb-roadmap-table th,
+.kb-roadmap-table td {
+  border: 1px solid var(--kb-grid-strong) !important;
+  padding: 0.9rem 1.25rem !important;
+  text-align: left;
+  width: 33.3333%;
+}
+
+.kb-roadmap-table thead tr {
+  background-color: #111317 !important;
+  color: #ffffff !important;
+}
+
+html[data-theme='dark'] .kb-roadmap-table thead tr {
+  background-color: #1a1d24 !important;
+  color: #f4f5f7 !important;
+}
+
+.kb-roadmap-table tbody tr:nth-child(odd) {
+  background-color: #ffffff !important;
+  color: #0f172a;
+}
+
+.kb-roadmap-table tbody tr:nth-child(even) {
+  background-color: #ebeff3 !important;
+  color: #0f172a;
+}
+
+html[data-theme='dark'] .kb-roadmap-table tbody tr:nth-child(odd) {
+  background-color: #101216 !important;
+  color: #f4f5f7;
+}
+
+html[data-theme='dark'] .kb-roadmap-table tbody tr:nth-child(even) {
+  background-color: #171a21 !important;
+  color: #f4f5f7;
+}
+
+/* Тонкий инженерный скроллбар для блок-схемы дорожной карты */
+.kb-roadmap-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--kb-grid-strong) transparent;
+}
+
+.kb-roadmap-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.kb-roadmap-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.kb-roadmap-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--kb-grid-strong);
+  border-radius: 0 !important;
+}
+
+.kb-roadmap-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: var(--kb-accent);
+}
+
+/* Крупные числа статистики (перебиваем базовый размер шрифта) */
+.kb-stat-number {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace !important;
+  font-size: clamp(2.75rem, 4.5vw, 4.25rem) !important;
+  line-height: 1 !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.04em !important;
+}
+
+/* Кастомный зелёный футер (перебиваем базовый цвет ссылок Infima) */
+.kb-footer {
+  background-color: #14532D;
+  color: #ffffff;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+html[data-theme='dark'] .kb-footer {
+  background-color: #0D381E;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.kb-footer h3,
+.kb-footer p {
+  margin: 0;
+}
+
+.kb-footer a,
+.kb-footer a:visited,
+.kb-footer button,
+.kb-footer button:visited{
+  color: rgba(255, 255, 255, 0.76) !important;
+  text-decoration: none !important;
+  transition: color 0.15s ease;
+}
+
+.kb-footer a:hover,
+.kb-footer button:hover{
+  color: #ffffff !important;
+  text-decoration: underline !important;
+  text-underline-offset: 4px;
+}
+
+.kb-footer a.kb-footer-brand,
+.kb-footer a.kb-footer-brand:visited,
+.kb-footer a.kb-footer-brand:hover{
+  color: #ffffff !important;
+  text-decoration: none !important;
+  transition: opacity 0.15s ease;
+}
+
+.kb-footer a.kb-footer-brand:hover {
+  opacity: 0.82;
+}
+
+.kb-footer ul {
+  padding-left: 0;
+  margin: 0;
+}
+
+/* Незаметный гигантский логотип внизу футера */
+.kb-footer-watermark {
+  font-family: 'Playfair Display', Georgia, serif !important;
+  font-size: clamp(2.25rem, 10.5vw, 11rem) !important;
+  line-height: 0.95 !important;
+  font-weight: 600 !important;
+  font-style: italic !important;
+  letter-spacing: -0.025em !important;
+  color: rgba(255, 255, 255, 0.09) !important;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* =========================================================
+   LINEAR-ДИЗАЙН ДЛЯ ВСЕХ MARKDOWN-СТРАНИЦ И ДОКУМЕНТАЦИИ
+   ========================================================= */
+
+/* Комфортные отступы внутри 1500px-контейнера */
+.main-wrapper > .container,
+.main-wrapper [class*='docMainContainer'] {
+  padding-top: 2rem;
+  padding-bottom: 4rem;
+}
+
+/* Растягиваем .container внутри 1500px-обёртки (блог и Markdown-страницы) до ширины каркаса */
+.main-wrapper > .container {
+  max-width: var(--kb-frame-width) !important;
+  width: 100%;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 1024px) {
+  .main-wrapper > .container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* В блоге прижимаем левый сайдбар и правое оглавление ближе к рельсам 1500px, расширяя статью */
+@media (min-width: 997px) {
+  .main-wrapper > .container > .row:has(> aside.col.col--3) {
+    flex-wrap: nowrap;
+  }
+
+  .main-wrapper > .container > .row > aside.col.col--3 {
+    flex: 0 0 250px;
+    max-width: 250px;
+  }
+
+  .main-wrapper > .container > .row > main.col[class*='col--'] {
+    flex: 1 1 0%;
+    max-width: none;
+    min-width: 0;
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+
+  .main-wrapper > .container > .row:has(> aside.col.col--3) > .col.col--2 {
+    flex: 0 0 250px;
+    max-width: 250px;
+  }
+}
+
+/* Читабельная типографика статей */
+.markdown {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.72;
+  color: var(--kb-text);
+}
+
+/* Первый заголовок страницы (H1) — акцентная черта как на главной.
+   В документации, блоге и Markdown-страницах */
+.markdown > h1:first-child,
+article header > h1 {
+  font-family: 'IBM Plex Serif', Georgia, serif;
+  font-size: clamp(2rem, 3.3vw, 2.85rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--kb-grid);
+}
+
+.markdown h2 {
+  font-family: 'IBM Plex Serif', Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin-top: 2.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--kb-grid);
+}
+
+.markdown h3,
+.markdown h4 {
+  font-family: 'IBM Plex Serif', Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+/* Цитаты (>) */
+.markdown blockquote {
+  background-color: var(--kb-surface);
+  border: 1px solid var(--kb-grid);
+  border-left: 3px solid var(--kb-accent);
+  padding: 1rem 1.25rem;
+  color: var(--kb-muted);
+  border-radius: 0 !important;
+}
+
+/* Блоки кода (```...```) и инлайн-код (`...`) */
+.markdown :not(pre) > code {
+  background-color: var(--kb-surface-muted);
+  border: 1px solid var(--kb-grid);
+  padding: 0.15rem 0.35rem;
+  font-size: 0.875em;
+}
+
+.theme-code-block {
+  border: 1px solid var(--kb-grid-strong) !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+/* Таблицы в Markdown */
+.markdown table {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--kb-grid-strong);
+}
+
+.markdown table thead tr {
+  background-color: var(--kb-surface-muted);
+  border-bottom: 1px solid var(--kb-grid-strong);
+}
+
+.markdown table th,
+.markdown table td {
+  border: 1px solid var(--kb-grid);
+  padding: 0.75rem 1rem;
+}
+
+.markdown table tr:nth-child(2n) {
+  background-color: var(--kb-surface);
+}
+
+/* Аватары авторов в блоге: квадратные со слегка скруглёнными углами */
+.avatar__photo {
+  border-radius: 6px !important;
+  object-fit: cover;
+}
+
+/* Плашки :::note / :::tip / :::info / :::warning / :::danger */
+.theme-admonition {
+  border: 1px solid var(--kb-grid-strong) !important;
+  border-left-width: 3px !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+/* Правое оглавление страницы (TOC) */
+.table-of-contents {
+  border-left: 1px solid var(--kb-grid);
+  font-size: 0.825rem;
+}
+
+.table-of-contents__link--active {
+  color: var(--kb-accent) !important;
+  font-weight: 500;
+}
+
+/* KaTeX: тонкая 1px линия и аккуратный воздух между чертой, числителем и знаменателем */
+.katex .mfrac .frac-line,
+.katex .overline .overline-line,
+.katex .underline .underline-line,
+.katex .hline {
+  box-sizing: border-box !important;
+  height: 1px !important;
+  min-height: 1px !important;
+  border-bottom-style: solid !important;
+  border-bottom-width: max(1px, 0.045em) !important;
+  border-bottom-color: currentColor !important;
+}
+
+/* Отодвигаем знаменатель чуть вниз и числитель чуть вверх только у дробей с чертой */
+.katex .mfrac .vlist:has(> span > .frac-line) > span:first-child {
+  transform: translateY(0.12em);
+}
+
+.katex .mfrac .vlist:has(> span > .frac-line) > span:last-child {
+  transform: translateY(-0.06em);
+}
+
+/* =========================================================
+   ПРАЗДНИЧНОЕ ОФОРМЛЕНИЕ (БЛЕДНО-КРАСНАЯ ШАПКА И БАННЕР)
+   ========================================================= */
+:root {
+  --kb-holiday-navbar-bg: rgba(254, 208, 208, 0.76);
+  --kb-holiday-banner-bg: #FDE2E2;
+  --kb-holiday-banner-border: #F2A8A8;
+  --kb-holiday-banner-badge: #FAC8C8;
+  --kb-holiday-banner-text: #6B1919;
+}
+
+html[data-theme='dark'] {
+  --kb-holiday-navbar-bg: rgba(74, 22, 28, 0.76);
+  --kb-holiday-banner-bg: #261114;
+  --kb-holiday-banner-border: #632830;
+  --kb-holiday-banner-badge: #3B181D;
+  --kb-holiday-banner-text: #FAD2D2;
+}
+
+.kb-holiday .navbar::before {
+  background-color: var(--kb-holiday-navbar-bg) !important;
+}
+
+.kb-holiday .navbar {
+  border-bottom-color: var(--kb-holiday-banner-border) !important;
+}
+
+.kb-holiday-link,
+.kb-holiday-link:visited {
+  color: var(--kb-holiday-banner-text) !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+
+.kb-holiday-link:hover {
+  opacity: 0.75;
+}
+
+/* =========================================================
+   LINEAR-ПОЛИРОВКА ДОКУМЕНТАЦИИ (САЙДБАР, КРОШКИ, КОД, ПАГИНАЦИЯ)
+   ========================================================= */
+
+/* Левый сайдбар: цвет фона, на всю ширину от края до края без щелей, 1px-разделители */
+.theme-doc-sidebar-container {
+  background-color: var(--kb-bg);
+  border-right: 1px solid var(--kb-grid) !important;
+  overflow-x: clip;
+}
+
+.theme-doc-sidebar-container > div {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+.theme-doc-sidebar-container .menu {
+  padding: 0 !important;
+}
+
+.theme-doc-sidebar-container .menu__list-item {
+  margin-top: 0 !important;
+}
+
+/* Вставляем иконки в названия категорий */
+.kb-sidebar-icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  margin-right: 8px;
+  object-fit: contain;
+}
+
+.kb-sidebar-icon--dark {
+  display: none;
+}
+
+[data-theme='dark'] .kb-sidebar-icon--light {
+  display: none;
+}
+
+[data-theme='dark'] .kb-sidebar-icon--dark {
+  display: inline-block;
+}
+
+/* Чтобы иконка и текст стояли рядом, а стрелка категории (если есть) прижималась вправо */
+.theme-doc-sidebar-menu .menu__link {
+  justify-content: flex-start;
+}
+
+.theme-doc-sidebar-menu .menu__link--sublist-caret::after {
+  margin-left: auto;
+}
+
+/* Убираем отступ у вложенных списков, чтобы фон и 1px-линии всегда тянулись от края до края */
+.theme-doc-sidebar-container .menu__list .menu__list {
+  margin-top: 0 !important;
+  padding-left: 0 !important;
+}
+
+.theme-doc-sidebar-container .menu__link {
+  font-weight: 450;
+  color: var(--kb-muted);
+  border-left: 2px solid transparent;
+  padding: 0.6rem 0.85rem;
+  transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+.theme-doc-sidebar-container .menu__list .menu__list .menu__link {
+  padding-left: 1.5rem;
+}
+
+.theme-doc-sidebar-container .menu__list .menu__list .menu__list .menu__link {
+  padding-left: 2.25rem;
+}
+
+/* Тонкие горизонтальные границы между строками */
+.theme-doc-sidebar-container .menu__list-item-collapsible,
+.theme-doc-sidebar-container .menu__link:not(.menu__link--sublist) {
+  border-bottom: 1px solid var(--kb-grid);
+}
+
+/* Однотонное выделение всей строки категории вместе со стрелкой > */
+.theme-doc-sidebar-container .menu__list-item-collapsible {
+  padding: 0;
+  border-left: 2px solid transparent;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.theme-doc-sidebar-container .menu__list-item-collapsible .menu__link {
+  border-left: 0;
+  background-color: transparent !important;
+}
+
+.theme-doc-sidebar-container .menu__list-item-collapsible .menu__caret {
+  border: none !important;
+  background-color: transparent !important;
+  padding: 0.45rem 0.75rem;
+}
+
+.theme-doc-sidebar-container .menu__list-item-collapsible:hover,
+.theme-doc-sidebar-container .menu__link:not(.menu__link--sublist):hover {
+  background-color: var(--kb-surface) !important;
+}
+
+.theme-doc-sidebar-container .menu__list-item-collapsible:hover .menu__link,
+.theme-doc-sidebar-container .menu__link:not(.menu__link--sublist):hover {
+  color: var(--kb-text) !important;
+}
+
+.theme-doc-sidebar-container .menu__link--active:not(.menu__link--sublist) {
+  background-color: var(--kb-surface) !important;
+  color: var(--kb-accent) !important;
+  border-left-color: var(--kb-accent);
+  font-weight: 500;
+}
+
+.theme-doc-sidebar-container .menu__list-item-collapsible--active {
+  background-color: var(--kb-surface) !important;
+  border-left-color: var(--kb-accent);
+}
+
+.theme-doc-sidebar-container .menu__list-item-collapsible--active .menu__link {
+  color: var(--kb-accent) !important;
+  font-weight: 500;
+}
+
+/* Кнопка сворачивания/разворачивания сайдбара (строго кнопка, без SVG-иконки!) */
+button[class*='collapseSidebarButton_'],
+div[class*='expandSidebar_'] {
+  background-color: var(--kb-bg) !important;
+  border: none !important;
+  color: var(--kb-muted) !important;
+  border-radius: 0 !important;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+button[class*='collapseSidebarButton_'] {
+  border-top: 1px solid var(--kb-grid) !important;
+}
+
+div[class*='expandSidebar_'] {
+  border-right: 1px solid var(--kb-grid) !important;
+}
+
+button[class*='collapseSidebarButton_']:hover,
+div[class*='expandSidebar_']:hover {
+  background-color: var(--kb-surface) !important;
+  color: var(--kb-accent) !important;
+}
+
+button[class*='collapseSidebarButton_'] svg,
+div[class*='expandSidebar_'] svg {
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Хлебные крошки в стиле JetBrains Mono (без круглых таблеток) */
+.breadcrumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-bottom: 1.25rem !important;
+}
+
+.breadcrumbs__link {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  color: var(--kb-muted);
+  border: 1px solid transparent;
+  background-color: transparent !important;
+}
+
+.breadcrumbs__link:hover {
+  color: var(--kb-text);
+  border-color: var(--kb-grid-strong);
+  background-color: var(--kb-surface) !important;
+}
+
+.breadcrumbs__item--active .breadcrumbs__link {
+  color: var(--kb-accent);
+  background-color: var(--kb-surface) !important;
+  border: 1px solid var(--kb-grid-strong);
+}
+
+/* Бейджи версии и теги статей */
+.badge,
+.theme-doc-version-badge,
+[class*='tag_'] {
+  font-family: var(--ifm-font-family-monospace) !important;
+  font-size: 0.72rem !important;
+  font-weight: 500;
+  background-color: var(--kb-surface) !important;
+  color: var(--kb-muted) !important;
+  border: 1px solid var(--kb-grid-strong) !important;
+  box-shadow: none !important;
+}
+
+[class*='tag_']:hover {
+  color: var(--kb-accent) !important;
+  border-color: var(--kb-accent) !important;
+}
+
+/* Шапка блоков кода и кнопка копирования */
+[class*='codeBlockTitle'] {
+  font-family: var(--ifm-font-family-monospace) !important;
+  font-size: 0.78rem !important;
+  background-color: var(--kb-surface-muted) !important;
+  border-bottom: 1px solid var(--kb-grid) !important;
+}
+
+[class*='copyButton'] {
+  border: 1px solid var(--kb-grid-strong) !important;
+  background-color: var(--kb-surface) !important;
+}
+
+/* Заголовки плашек :::note / :::tip / :::warning */
+[class*='admonitionHeading'] {
+  font-family: var(--ifm-font-family-monospace) !important;
+  font-size: 0.8rem !important;
+  letter-spacing: 0.04em;
+}
+
+/* Мобильное оглавление ("На этой странице") */
+[class*='tocCollapsible'] {
+  background-color: var(--kb-surface) !important;
+  border: 1px solid var(--kb-grid-strong) !important;
+}
+
+/* Карточки "Предыдущая / Следующая" внизу статей */
+.pagination-nav__link {
+  background-color: var(--kb-surface);
+  border: 1px solid var(--kb-grid-strong);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.pagination-nav__link:hover {
+  border-color: var(--kb-accent);
+  background-color: var(--kb-surface);
+}
+
+.pagination-nav__sublabel {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--kb-muted);
+}
+
+.pagination-nav__label {
+  font-family: var(--ifm-heading-font-family);
+  font-weight: 500;
+  color: var(--kb-text);
+}
+
+/* Активная ссылка в боковом списке новостей блога */
+[class*='sidebarItemLinkActive'] {
+  color: var(--kb-accent) !important;
+  font-weight: 500;
+}
+
+/* Растягиваем документацию до рельсов 1500px и прижимаем колонки к краям */
+.main-wrapper [class*='docMainContainer'] {
+  padding-top: 1rem;
+}
+
+main[class*='docMainContainer'] > .container {
+  max-width: none !important;
+  width: 100%;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 997px) {
+  main[class*='docMainContainer'] > .container {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  main[class*='docMainContainer'] > .container > .row {
+    flex-wrap: nowrap;
+  }
+
+  main[class*='docMainContainer'] [class*='docItemCol'] {
+    flex: 1 1 0%;
+    max-width: none !important;
+    min-width: 0;
+    padding-left: 0.75rem;
+    padding-right: 1.5rem;
+  }
+
+  main[class*='docMainContainer'] > .container > .row > .col.col--3 {
+    flex: 0 0 215px;
+    max-width: 215px;
+  }
+}

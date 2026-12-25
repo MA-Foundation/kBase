@@ -1,0 +1,121 @@
+[
+  {
+    "id": "godbolt",
+    "name": "Compiler Explorer",
+    "url": "https://godbolt.org/",
+    "logoUrl": "https://cdn.simpleicons.org/compilerexplorer",
+    "invertInDark": false
+  },
+  {
+    "id": "regex101",
+    "name": "Regex101",
+    "url": "https://regex101.com/",
+    "logoUrl": "https://cdn.simpleicons.org/regularexpressions",
+    "invertInDark": true
+  },
+  {
+    "id": "mdn",
+    "name": "MDN Web Docs",
+    "url": "https://developer.mozilla.org/",
+    "logoUrl": "https://cdn.simpleicons.org/mdnwebdocs",
+    "invertInDark": true
+  },
+  {
+    "id": "caniuse",
+    "name": "Can I Use",
+    "url": "https://caniuse.com/",
+    "logoUrl": "https://cdn.simpleicons.org/html5",
+    "invertInDark": false
+  },
+  {
+    "id": "overleaf",
+    "name": "Overleaf (LaTeX)",
+    "url": "https://www.overleaf.com/",
+    "logoUrl": "https://cdn.simpleicons.org/overleaf",
+    "invertInDark": false
+  },
+  {
+    "id": "excalidraw",
+    "name": "Excalidraw",
+    "url": "https://excalidraw.com/",
+    "logoUrl": "https://cdn.simpleicons.org/excalidraw",
+    "invertInDark": true
+  },
+  {
+    "id": "diagrams",
+    "name": "Draw.io",
+    "url": "https://app.diagrams.net/",
+    "logoUrl": "https://cdn.simpleicons.org/diagramsdotnet",
+    "invertInDark": false
+  },
+  {
+    "id": "github",
+    "name": "GitHub",
+    "url": "https://github.com/",
+    "logoUrl": "https://cdn.simpleicons.org/github",
+    "invertInDark": true
+  },
+  {
+    "id": "123",
+    "name": "123",
+    "url": "https://123.com/",
+    "logoUrl": "https://cdn.simpleicons.org/github",
+    "invertInDark": true
+  },
+  {
+    "id": "234",
+    "name": "234",
+    "url": "https://234.com/",
+    "logoUrl": "https://cdn.simpleicons.org/github",
+    "invertInDark": true
+  },
+  {
+    "id": "345",
+    "name": "345",
+    "url": "https://345.com/",
+    "logoUrl": "https://cdn.simpleicons.org/github",
+    "invertInDark": true
+  },
+  {
+    "id": "456",
+    "name": "456",
+    "url": "https://456.com/",
+    "logoUrl": "https://cdn.simpleicons.org/github",
+    "invertInDark": true
+  },
+  {
+    "id": "567",
+    "name": "567",
+    "url": "https://567.com/",
+    "logoUrl": "https://cdn.simpleicons.org/github",
+    "invertInDark": true
+  },
+  {
+    "id": "678",
+    "name": "678",
+    "url": "https://678.com/",
+    "logoUrl": "https://cdn.simpleicons.org/github",
+    "invertInDark": true
+  },
+  {
+    "id": "789",
+    "name": "789",
+    "url": "https://789.com/",
+    "logoUrl": "https://cdn.simpleicons.org/github",
+    "invertInDark": true
+  },
+  {
+    "id": "890",
+    "name": "890",
+    "url": "https://890.com/",
+    "logoUrl": "https://cdn.simpleicons.org/github",
+    "invertInDark": true
+  },
+  {
+    "id": "qwe",
+    "name": "qwe",
+    "url": "https://qwe.com/",
+    "logoUrl": "https://cdn.simpleicons.org/github",
+    "invertInDark": true
+  }
+]
