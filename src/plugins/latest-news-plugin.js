@@ -19,7 +19,10 @@ module.exports = function latestNewsPlugin() {
         }))
         .sort((a, b) => new Date(b.date) - new Date(a.date));
 
-      actions.setGlobalData({posts});
+      actions.setGlobalData({
+        posts,
+        builtAt: new Date().toISOString(),
+      });
     },
   };
 };
