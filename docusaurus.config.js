@@ -3,12 +3,27 @@ import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import {themes as prismThemes} from 'prism-react-renderer';
 
+function compareVersionsDesc(a, b) {
+  const pa = String(a?.version || '0.0.0')
+    .split('.')
+    .map((n) => parseInt(n, 10) || 0);
+  const pb = String(b?.version || '0.0.0')
+    .split('.')
+    .map((n) => parseInt(n, 10) || 0);
+  const len = Math.max(pa.length, pb.length);
+  for (let i = 0; i < len; i++) {
+    const diff = (pb[i] || 0) - (pa[i] || 0);
+    if (diff !== 0) return diff;
+  }
+  return 0;
+}
+
 const changelogJson = JSON.parse(
   fs.readFileSync(new URL('./static/data/changelog.json', import.meta.url), 'utf8')
 );
-const changelogReleases = Array.isArray(changelogJson.releases)
-  ? changelogJson.releases
-  : [];
+const changelogReleases = (
+  Array.isArray(changelogJson.releases) ? [...changelogJson.releases] : []
+).sort(compareVersionsDesc);
 const latestReleaseVersion = changelogReleases[0]?.version || '0.1.0';
 
 /** @type {import('@docusaurus/types').Config} */
@@ -70,7 +85,7 @@ const config = {
           lastVersion: 'current',
           versions: {
             current: {
-              label: '0.1.0',
+              label: latestReleaseVersion,
             },
           },
         },
