@@ -1,8 +1,25 @@
 import React, {useEffect, useMemo, useState} from 'react';
 import {useLatestVersion} from '@docusaurus/plugin-content-docs/client';
-import {usePluginData} from '@docusaurus/useGlobalData';
 import changelogData from '@site/static/data/changelog.json';
 import {LANGUAGES, TECHS} from '../data/catalog';
+
+// Дата запуска базы (от неё считается количество дней в работе)
+const LAUNCH_DATE = '2026-12-25T00:00:00Z';
+
+function compareVersionsDesc(a, b) {
+  const pa = String(a?.version || '0.0.0')
+    .split('.')
+    .map((n) => parseInt(n, 10) || 0);
+  const pb = String(b?.version || '0.0.0')
+    .split('.')
+    .map((n) => parseInt(n, 10) || 0);
+  const len = Math.max(pa.length, pb.length);
+  for (let i = 0; i < len; i++) {
+    const diff = (pb[i] || 0) - (pa[i] || 0);
+    if (diff !== 0) return diff;
+  }
+  return 0;
+}
 
 function pluralize(count, one, few, many) {
   const abs = Math.abs(count);
@@ -14,35 +31,23 @@ function pluralize(count, one, few, many) {
   return many;
 }
 
-function getElapsedMeta(builtAt) {
-  if (!builtAt) {
-    return {value: '0', label: 'часов назад была обновлена'};
-  }
-
-  const diffMs = Math.max(0, Date.now() - new Date(builtAt).getTime());
-  const totalHours = Math.floor(diffMs / (1000 * 60 * 60));
-
-  if (totalHours >= 48) {
-    const days = Math.floor(totalHours / 24);
-    const word = pluralize(days, 'день', 'дня', 'дней');
-    return {
-      value: String(days),
-      label: `${word} назад была обновлена`,
-    };
-  }
-
-  const word = pluralize(totalHours, 'час', 'часа', 'часов');
-  return {
-    value: String(totalHours),
-    label: `${word} назад была обновлена`,
-  };
+function getDaysRunning() {
+  const start = new Date(LAUNCH_DATE).getTime();
+  if (Number.isNaN(start)) return 1;
+  const diffDays = Math.floor((Date.now() - start) / (1000 * 60 * 60 * 24));
+  return Math.max(1, diffDays + 1);
 }
 
 export default function StatsSection() {
   const latestVersion = useLatestVersion();
-  const pluginData = usePluginData('knowbook-latest-news-plugin') || {};
 
-  const currentVersion = changelogData?.releases?.[0]?.version || '0.1.0';
+  const currentVersion = useMemo(() => {
+    const releases = Array.isArray(changelogData?.releases)
+      ? [...changelogData.releases].sort(compareVersionsDesc)
+      : [];
+    return releases[0]?.version || '0.1.0';
+  }, []);
+
   const articlesCount = latestVersion?.docs?.length || 0;
 
   const technologiesCount = useMemo(() => {
@@ -52,19 +57,12 @@ export default function StatsSection() {
     return uniqueIds.size;
   }, []);
 
-  // Вычисляем время на клиенте после монтирования, чтобы избежать рассинхрона SSR
-  const [elapsed, setElapsed] = useState({
-    value: '0',
-    label: 'часов назад была обновлена',
-  });
+  // Считаем на клиенте после монтирования, чтобы не ловить рассинхрон SSR
+  const [daysRunning, setDaysRunning] = useState(1);
 
   useEffect(() => {
-    const updateElapsed = () => setElapsed(getElapsedMeta(pluginData.builtAt));
-    updateElapsed();
-
-    const timer = window.setInterval(updateElapsed, 60 * 1000);
-    return () => window.clearInterval(timer);
-  }, [pluginData.builtAt]);
+    setDaysRunning(getDaysRunning());
+  }, []);
 
   const statsItems = [
     {
@@ -82,18 +80,18 @@ export default function StatsSection() {
     {
       id: 'technologies',
       value: String(technologiesCount),
-      label: `${pluralize(
+      label: pluralize(
         technologiesCount,
         'технология уже задокументирована',
         'технологии уже задокументированы',
         'технологий уже задокументировано'
-      )}`,
+      ),
       hasAccentBar: false,
     },
     {
-      id: 'updated',
-      value: elapsed.value,
-      label: elapsed.label,
+      id: 'uptime',
+      value: String(daysRunning),
+      label: `${pluralize(daysRunning, 'день', 'дня', 'дней')} работает база знаний`,
       hasAccentBar: false,
     },
   ];

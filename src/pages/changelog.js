@@ -32,10 +32,28 @@ function formatDate(dateString) {
   }).format(date);
 }
 
+function compareVersionsDesc(a, b) {
+  const pa = String(a?.version || '0.0.0')
+    .split('.')
+    .map((n) => parseInt(n, 10) || 0);
+  const pb = String(b?.version || '0.0.0')
+    .split('.')
+    .map((n) => parseInt(n, 10) || 0);
+  const len = Math.max(pa.length, pb.length);
+  for (let i = 0; i < len; i++) {
+    const diff = (pb[i] || 0) - (pa[i] || 0);
+    if (diff !== 0) return diff;
+  }
+  return 0;
+}
+
 export default function ChangelogPage() {
-  const releases = Array.isArray(changelogData.releases)
-    ? changelogData.releases
-    : [];
+  const releases = useMemo(() => {
+    const raw = Array.isArray(changelogData.releases)
+      ? changelogData.releases
+      : [];
+    return [...raw].sort(compareVersionsDesc);
+  }, []);
 
   const brokenLinks = useBrokenLinks();
   releases.forEach((rel) => brokenLinks.collectAnchor(`v${rel.version}`));
