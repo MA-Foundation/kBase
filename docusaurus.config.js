@@ -9,7 +9,7 @@ const changelogJson = JSON.parse(
 const changelogReleases = Array.isArray(changelogJson.releases)
   ? changelogJson.releases
   : [];
-const latestReleaseVersion = changelogReleases[0]?.version || '0.1.0';
+const latestReleaseVersion = changelogReleases[0]?.version || '0.1.1';
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
@@ -70,7 +70,7 @@ const config = {
           lastVersion: 'current',
           versions: {
             current: {
-              label: '0.1.0',
+              label: '0.1.1',
             },
           },
         },
