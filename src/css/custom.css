@@ -173,6 +173,10 @@ button {
 
 /* Выраженный глассморфизм в шапке (без поломки мобильного меню) */
 .navbar {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  isolation: isolate;
   background-color: transparent !important;
   border-bottom: 1px solid var(--kb-grid);
   box-shadow: none;
@@ -184,13 +188,16 @@ button {
   content: '';
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
+  pointer-events: none;
   background-color: var(--ifm-navbar-background-color);
-  backdrop-filter: blur(16px) saturate(160%);
   -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
 }
 
 .navbar__inner {
+  position: relative;
+  z-index: 1;
   max-width: var(--kb-frame-width);
   width: 100%;
   margin: 0 auto;
