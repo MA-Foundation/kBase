@@ -24,7 +24,7 @@ const changelogJson = JSON.parse(
 const changelogReleases = (
   Array.isArray(changelogJson.releases) ? [...changelogJson.releases] : []
 ).sort(compareVersionsDesc);
-const latestReleaseVersion = changelogReleases[0]?.version || '0.1.1';
+const latestReleaseVersion = changelogReleases[0]?.version || '0.1.0';
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
@@ -54,7 +54,7 @@ const config = {
 
   clientModules: ['./src/clientModules/adaptiveFavicon.js'],
 
-  url: 'https://k-base.maf.io',
+  url: 'https://k-base.maf.us.ci',
   baseUrl: '/',
   trailingSlash: true, // Рекомендуется явно задавать для Cloudflare Pages
 
@@ -85,7 +85,7 @@ const config = {
           lastVersion: 'current',
           versions: {
             current: {
-              label: '0.1.1',
+              label: latestReleaseVersion,
             },
           },
         },

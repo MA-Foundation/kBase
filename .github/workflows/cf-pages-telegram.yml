@@ -1,0 +1,160 @@
+name: Уведомления о сборках в Telegram
+
+on:
+  deployment_status:
+
+permissions:
+  contents: read
+  deployments: read
+
+jobs:
+  notify:
+    if: >-
+      github.event.deployment_status.state == 'success' ||
+      github.event.deployment_status.state == 'failure' ||
+      github.event.deployment_status.state == 'error'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Отправка уведомления в Telegram
+        env:
+          TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          DEPLOY_STATE: ${{ github.event.deployment_status.state }}
+          DEPLOY_ENV: ${{ github.event.deployment.environment }}
+          DEPLOY_REF: ${{ github.event.deployment.ref }}
+          DEPLOY_SHA: ${{ github.event.deployment.sha }}
+          DEPLOY_URL: ${{ github.event.deployment_status.environment_url || github.event.deployment_status.target_url }}
+        run: |
+          node << 'EOF'
+          const {
+            TG_TOKEN,
+            TG_CHAT_ID,
+            GH_TOKEN,
+            REPO,
+            DEPLOY_STATE,
+            DEPLOY_ENV,
+            DEPLOY_REF,
+            DEPLOY_SHA,
+            DEPLOY_URL,
+          } = process.env;
+
+          if (!TG_TOKEN || !TG_CHAT_ID) {
+            console.log('Секреты Telegram не заданы, отправка пропущена.');
+            process.exit(0);
+          }
+
+          const ghHeaders = {
+            Authorization: `Bearer ${GH_TOKEN}`,
+            Accept: 'application/vnd.github+json',
+            'User-Agent': 'kbase-tg-notifier',
+          };
+
+          const esc = (v) =>
+            String(v || '')
+              .replace(/&/g, '&amp;')
+              .replace(/</g, '&lt;')
+              .replace(/>/g, '&gt;');
+
+          async function main() {
+            // Получаем автора и заголовок коммита
+            let author = 'неизвестен';
+            let commitTitle = DEPLOY_SHA.slice(0, 7);
+
+            try {
+              const commitRes = await fetch(
+                `https://api.github.com/repos/${REPO}/commits/${DEPLOY_SHA}`,
+                {headers: ghHeaders}
+              );
+              if (commitRes.ok) {
+                const commitData = await commitRes.json();
+                author =
+                  commitData.commit?.author?.name ||
+                  commitData.author?.login ||
+                  author;
+                commitTitle =
+                  (commitData.commit?.message || '').split('\n')[0] ||
+                  commitTitle;
+              }
+            } catch {}
+
+            // Считаем количество сборок за текущий месяц
+            const now = new Date();
+            const monthStart = new Date(
+              Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1)
+            );
+            let monthlyCount = 0;
+
+            for (let page = 1; page <= 5; page++) {
+              const depRes = await fetch(
+                `https://api.github.com/repos/${REPO}/deployments?per_page=100&page=${page}`,
+                {headers: ghHeaders}
+              );
+              if (!depRes.ok) break;
+              const list = await depRes.json();
+              if (!Array.isArray(list) || list.length === 0) break;
+
+              let reachedPrevMonth = false;
+              for (const dep of list) {
+                if (new Date(dep.created_at) >= monthStart) {
+                  monthlyCount++;
+                } else {
+                  reachedPrevMonth = true;
+                  break;
+                }
+              }
+              if (reachedPrevMonth || list.length < 100) break;
+            }
+
+            const isSuccess = DEPLOY_STATE === 'success';
+            const statusLine = isSuccess
+              ? '✅ <b>Сборка завершена</b>'
+              : '❌ <b>Ошибка сборки</b>';
+
+            const envRu =
+              DEPLOY_ENV === 'Production'
+                ? 'Основной сайт'
+                : DEPLOY_ENV === 'Preview'
+                  ? 'Предпросмотр'
+                  : DEPLOY_ENV || 'Pages';
+
+            const lines = [
+              `${statusLine} (${esc(envRu)})`,
+              '',
+              `🌿 <b>Ветка:</b> <code>${esc(DEPLOY_REF)}</code>`,
+              `👤 <b>Автор:</b> ${esc(author)}`,
+              `💬 <b>Коммит:</b> ${esc(commitTitle)}`,
+            ];
+
+            if (DEPLOY_URL) {
+              lines.push(`🔗 <b>Ссылка:</b> ${esc(DEPLOY_URL)}`);
+            }
+
+            lines.push('', `📊 <b>Сборок за месяц:</b> ${monthlyCount} / 500`);
+
+            const tgRes = await fetch(
+              `https://api.telegram.org/bot${TG_TOKEN}/sendMessage`,
+              {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({
+                  chat_id: TG_CHAT_ID,
+                  text: lines.join('\n'),
+                  parse_mode: 'HTML',
+                  disable_web_page_preview: true,
+                }),
+              }
+            );
+
+            if (!tgRes.ok) {
+              const errText = await tgRes.text();
+              throw new Error(`Ошибка Telegram API ${tgRes.status}: ${errText}`);
+            }
+          }
+
+          main().catch((err) => {
+            console.error(err);
+            process.exit(1);
+          });
+          EOF

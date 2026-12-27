@@ -5,19 +5,16 @@
   ],
   "items": [
     {
-      "id": "zed",
+      "id": "vscode",
       "categoryId": "programs",
-      "name": "Zed",
-      "description": "Быстрый минималистичный редактор кода на Rust с встроенным LSP, AI-ассистентом и совместной работой.",
-      "icon": {
-        "light": "https://thesvg.org/icons/zedindustries/dark.svg",
-        "dark": "https://thesvg.org/icons/zedindustries/light.svg"
-      },
-      "platforms": ["macOS", "Linux", "Windows"],
-      "license": "GPL-3.0 / Apache-2.0",
-      "tags": ["редактор", "rust", "ide"],
-      "url": "https://zed.dev/",
-      "addedAt": "2026-12-20"
+      "name": "Microsoft Visual Studio Code",
+      "description": "Удобный, гибкий, расширяемый и кроссплатформенный редактор кода, популярный во всём мире.",
+      "icon": "https://www.svgrepo.com/show/452129/vs-code.svg",
+      "platforms": ["Linux", "Windows", "macOS"],
+      "license": "MIT и проприетарная",
+      "tags": ["редактор", "typescript", "javascript", "ide"],
+      "url": "https://code.visualstudio.com/",
+      "addedAt": "2026-12-26"
     },
     {
       "id": "obsidian",
@@ -29,31 +26,31 @@
       "license": "Freeware",
       "tags": ["заметки", "markdown", "pkm"],
       "url": "https://obsidian.md/",
-      "addedAt": "2026-12-21"
+      "addedAt": "2026-12-26"
     },
     {
-      "id": "factorio",
+      "id": "minecraft",
       "categoryId": "games",
-      "name": "Factorio",
-      "description": "Инженерная песочница про автоматизацию производственных цепочек, логистику поездов и оптимизацию фабрик.",
-      "icon": "https://thesvg.org/icons/steam/default.svg",
-      "platforms": ["Windows", "Linux", "macOS"],
-      "license": "Коммерческая",
-      "tags": ["автоматизация", "стратегия", "песочница"],
-      "url": "https://www.factorio.com/",
-      "addedAt": "2026-12-22"
+      "name": "Minecraft",
+      "description": "Одна из самых популярных и культовых игр XXI века, в которой можно выживать, строить, играть с друзями, с модификациями и просто весело проводить время",
+      "icon": "https://thesvg.org/icons/minecraft-server/default.svg",
+      "platforms": ["Windows", "Linux", "macOS", "Android", "iOS", "iPadOS", "Xbox 360", "Raspberry Pi", "PlayStation Vita", "PlayStation VR", "PlayStation 3", "PlayStation 4", "PlayStation 5", "Fire OS", "Xbox One", "Wii U", "tvOS", "Samsung Gear VR", "Nintendo Switch", "Nintendo Switch 2", "New Nintendo 3DS", "ChromeOS", "Xbox Series X/S", "Windows Phone"],
+      "license": "Проприетарное программное обеспечение",
+      "tags": ["песочница", "выживание", "строительство", "модификации"],
+      "url": "https://www.minecraft.net/ru-ru/",
+      "addedAt": "2026-12-26"
     },
     {
-      "id": "balatro",
+      "id": "undefined",
       "categoryId": "games",
-      "name": "Balatro",
-      "description": "Покерный карточный рогалик, построенный на синергии джокеров, модификаторов колоды и комбинаторике.",
-      "icon": "https://thesvg.org/icons/steam/default.svg",
-      "platforms": ["Windows", "macOS", "Linux"],
-      "license": "Коммерческая",
-      "tags": ["roguelike", "карточная", "инди"],
-      "url": "https://www.playbalatro.com/",
-      "addedAt": "2026-12-24"
+      "name": "Undefined Client",
+      "description": "Многофункциональный клиент с поддержкой различных удобных функций для удобного запуска Minecraft.",
+      "icon": "https://static.libriumhub.com/public/projects/iq4vhx6a64gUr5oH/avatar-WMtiw3Wn.webp",
+      "platforms": ["Windows", "Linux"],
+      "license": "GNU GPL-3.0",
+      "tags": ["лаунчер", "minecraft", "undefined"],
+      "url": "https://uprojects.site/client/",
+      "addedAt": "2026-12-26"
     }
   ]
 }

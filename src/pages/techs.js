@@ -14,7 +14,7 @@ export default function TechsPage() {
           eyebrow="// Каталог технологий"
           title="Технологии"
           countLabel="ЗАДОКУМЕНТИРОВАНО ТЕХНОЛОГИЙ"
-          emptyMessage="Пока нет задокументированных технологий. Добавь материалы в docs/ и включи нужные карточки в src/data/catalog.js."
+          emptyMessage="Пока нет задокументированных технологий. Добавьте материалы в docs/ и включите нужные карточки в src/data/catalog.js."
           items={TECHS}
         />
       </main>
