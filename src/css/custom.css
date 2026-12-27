@@ -136,10 +136,10 @@ html[data-theme='dark'] .main-wrapper {
 .breadcrumbs__link,
 .badge,
 .tag,
-[class*='tag_'],
+a[class*='tag_'],
 [class*='tocCollapsible'],
 [class*='codeBlock'],
-[class*='copyButton'],
+button[class*='copyButton_'],
 .table-of-contents__link,
 .tabs__item,
 .button,
@@ -1062,7 +1062,7 @@ div[class*='expandSidebar_'] svg {
 /* Бейджи версии и теги статей */
 .badge,
 .theme-doc-version-badge,
-[class*='tag_'] {
+a[class*='tag_'] {
   font-family: var(--ifm-font-family-monospace) !important;
   font-size: 0.72rem !important;
   font-weight: 500;
@@ -1072,7 +1072,16 @@ div[class*='expandSidebar_'] svg {
   box-shadow: none !important;
 }
 
-[class*='tag_']:hover {
+a[class*='tag_'] {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1.2;
+  padding: 0.25rem 0.55rem !important;
+  text-decoration: none !important;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+a[class*='tag_']:hover {
   color: var(--kb-accent) !important;
   border-color: var(--kb-accent) !important;
 }
@@ -1085,9 +1094,19 @@ div[class*='expandSidebar_'] svg {
   border-bottom: 1px solid var(--kb-grid) !important;
 }
 
-[class*='copyButton'] {
+button[class*='copyButton_'] {
   border: 1px solid var(--kb-grid-strong) !important;
   background-color: var(--kb-surface) !important;
+}
+
+button[class*='copyButton_']:hover {
+  border-color: var(--kb-accent) !important;
+  color: var(--kb-accent) !important;
+}
+
+[class*='copyButtonIcon'] {
+  border: none !important;
+  background: transparent !important;
 }
 
 /* Заголовки плашек :::note / :::tip / :::warning */
@@ -1169,4 +1188,15 @@ main[class*='docMainContainer'] > .container {
     flex: 0 0 215px;
     max-width: 215px;
   }
+}
+
+@keyframes kb-ping {
+  75%, 100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.kb-ping {
+  animation: kb-ping 1.2s cubic-bezier(0, 0, 0.2, 1) infinite;
 }

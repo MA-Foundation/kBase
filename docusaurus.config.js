@@ -163,6 +163,7 @@ const config = {
           items: changelogReleases.map((rel, idx) => ({
             label: idx === 0 ? `v${rel.version} (текущая)` : `v${rel.version}`,
             to: `/changelog#v${rel.version}`,
+            activeBaseRegex: '^$',
           })),
         },
       ],

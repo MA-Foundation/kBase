@@ -295,12 +295,12 @@ export default function HeroSection() {
         </div>
 
         <div className="hidden items-center justify-end px-6 py-3.5 font-mono text-xs text-[var(--kb-muted)] lg:col-span-4 lg:flex">
-          <span className="inline-flex items-center gap-2">
-            <span>[ STATUS: </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span>[ STATUS:</span>
             <span className="relative inline-flex h-2.5 w-2.5 items-center justify-center">
               <span
                 aria-hidden="true"
-                className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#22C55E] opacity-75"
+                className="absolute inline-flex h-full w-full kb-ping rounded-full bg-[#22C55E] opacity-75"
               />
               <span
                 aria-hidden="true"

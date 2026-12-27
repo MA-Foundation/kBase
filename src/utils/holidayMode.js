@@ -22,7 +22,7 @@ const HOLIDAYS = {
     id: 'soon-new-year',
     badge: 'С наступающим Новым 2027 годом!',
     text: 'Спасибо, что изучаете технологии вместе с kBase. Впереди много новых разделов и открытий!',
-    href: HOLIDAY_NEWS_URL,
+    href: '/news/soon-new-year-2027/',
   },
   'new-year': {
     id: 'new-year',
