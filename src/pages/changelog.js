@@ -2,6 +2,7 @@ import React, {useMemo, useState} from 'react';
 import Layout from '@theme/Layout';
 import useBrokenLinks from '@docusaurus/useBrokenLinks';
 import changelogData from '@site/static/data/changelog.json';
+import Link from '@docusaurus/Link';
 
 const CHANGE_TYPE_META = {
   added: {
@@ -45,6 +46,61 @@ function compareVersionsDesc(a, b) {
     if (diff !== 0) return diff;
   }
   return 0;
+}
+
+const TOKEN_RE =
+  /`([^`]+)`|\[([^\]]+)\]\(([^)\s]+)\)|\*\*([\s\S]+?)\*\*|~~([\s\S]+?)~~|<u>([\s\S]+?)<\/u>|\+\+([\s\S]+?)\+\+|\*([^*]+?)\*/;
+
+function renderFormattedText(text, keyPrefix = 'fmt', depth = 0) {
+  if (!text || depth > 8) return text || null;
+
+  const nodes = [];
+  let rest = String(text);
+  let i = 0;
+
+  while (rest.length > 0) {
+    const m = TOKEN_RE.exec(rest);
+    if (!m) {
+      nodes.push(rest);
+      break;
+    }
+    if (m.index > 0) nodes.push(rest.slice(0, m.index));
+
+    const k = `${keyPrefix}-${depth}-${i++}`;
+
+    if (m[1] !== undefined) {
+      nodes.push(
+        <code key={k} className="border border-[var(--kb-grid)] bg-[var(--kb-bg)] px-1.5 py-0.5 font-mono text-[0.85em]">
+          {m[1]}
+        </code>
+      );
+    } else if (m[2] !== undefined && m[3] !== undefined) {
+      const ext = /^https?:\/\//i.test(m[3]);
+      nodes.push(
+        ext ? (
+          <a key={k} href={m[3]} target="_blank" rel="noopener noreferrer" className="text-[var(--kb-accent)] underline underline-offset-4">
+            {renderFormattedText(m[2], k, depth + 1)}
+          </a>
+        ) : (
+          <Link key={k} to={m[3]} className="text-[var(--kb-accent)] underline underline-offset-4">
+            {renderFormattedText(m[2], k, depth + 1)}
+          </Link>
+        )
+      );
+    } else if (m[4] !== undefined) {
+      nodes.push(<strong key={k} className="font-semibold text-[var(--kb-text)]">{renderFormattedText(m[4], k, depth + 1)}</strong>);
+    } else if (m[5] !== undefined) {
+      nodes.push(<del key={k} className="line-through opacity-75">{renderFormattedText(m[5], k, depth + 1)}</del>);
+    } else if (m[6] !== undefined || m[7] !== undefined) {
+      nodes.push(<u key={k} className="underline underline-offset-4">{renderFormattedText(m[6] || m[7], k, depth + 1)}</u>);
+    } else if (m[8] !== undefined) {
+      nodes.push(<em key={k} className="italic">{renderFormattedText(m[8], k, depth + 1)}</em>);
+    }
+
+    rest = rest.slice(m.index + m[0].length);
+  }
+
+  return nodes;
 }
 
 export default function ChangelogPage() {
@@ -182,7 +238,7 @@ export default function ChangelogPage() {
                       </h2>
                       {release.summary && (
                         <p className="mt-2 mb-0 font-sans text-sm leading-relaxed text-[var(--kb-muted)]">
-                          {release.summary}
+                          {renderFormattedText(release.summary, `sum-${release.version}`)}
                         </p>
                       )}
                     </div>
@@ -206,7 +262,7 @@ export default function ChangelogPage() {
                               {meta.label}
                             </span>
                             <span className="font-sans text-sm leading-relaxed text-[var(--kb-text)]">
-                              {change.text}
+                              {renderFormattedText(change.text, `chg-${release.version}-${idx}`)}
                             </span>
                           </li>
                         );

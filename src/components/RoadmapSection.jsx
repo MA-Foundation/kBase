@@ -197,7 +197,8 @@ export default function RoadmapSection({unbounded = false}) {
 
       {!unbounded && fullRowCount > HOME_TABLE_LIMIT && (
         <p className="mt-3 mb-0 font-mono text-xs text-[var(--kb-muted)]">
-          ... показаны первые {HOME_TABLE_LIMIT} строк. Все {allNodes.length} этапов и детали — на полной странице карты.
+          <br />
+          <b>Внимание!</b> Здесь показаны только первые {HOME_TABLE_LIMIT} строк. Все {allNodes.length} этапов и детали — на полной странице карты.
         </p>
       )}
 
