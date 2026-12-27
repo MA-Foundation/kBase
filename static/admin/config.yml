@@ -1,0 +1,33 @@
+backend:
+  name: github
+  repo: MA-Foundation/kBase
+  branch: Master
+
+media_folder: "static/img/news"
+public_folder: "/img/news"
+
+collections:
+  - name: "news"
+    label: "Новости (/news)"
+    label_singular: "Новость"
+    folder: "blog"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    sortable_fields: ["slug", "title"]
+    fields:
+      - { label: "URL (slug)", name: "slug", widget: "string", hint: "Например: holiday-update (латиницей, без пробелов)" }
+      - { label: "Заголовок", name: "title", widget: "string" }
+      - { label: "Краткое описание", name: "description", widget: "text", required: false }
+      - label: "Авторы"
+        name: "authors"
+        widget: "select"
+        multiple: true
+        default: ["antons2000"]
+        options:
+          - { label: "antons2000", value: "antons2000" }
+          - { label: "moskvich2020", value: "moskvich2020" }
+      - { label: "Теги", name: "tags", widget: "list", required: false, hint: "Например: important" }
+      - { label: "Важная / закрепить на главной (featured)", name: "featured", widget: "boolean", default: false, required: false }
+      - { label: "Текст новости (Markdown + KaTeX)", name: "body", widget: "markdown", hint: "После вступления вставь <!-- truncate -->. Формулы: $...$ и $$...$$" }

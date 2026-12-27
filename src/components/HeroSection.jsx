@@ -2,6 +2,29 @@ import React, {useEffect, useState} from 'react';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import {getActiveHoliday} from '../utils/holidayMode';
+import changelogData from '@site/static/data/changelog.json';
+
+function compareVersionsDesc(a, b) {
+  const pa = String(a?.version || '0.0.0')
+    .split('.')
+    .map((n) => parseInt(n, 10) || 0);
+  const pb = String(b?.version || '0.0.0')
+    .split('.')
+    .map((n) => parseInt(n, 10) || 0);
+  const len = Math.max(pa.length, pb.length);
+  for (let i = 0; i < len; i++) {
+    const diff = (pb[i] || 0) - (pa[i] || 0);
+    if (diff !== 0) return diff;
+  }
+  return 0;
+}
+
+function getCurrentVersion() {
+  const releases = Array.isArray(changelogData?.releases)
+    ? [...changelogData.releases].sort(compareVersionsDesc)
+    : [];
+  return releases[0]?.version || '0.1.0';
+}
 
 function Crosshair({className}) {
   return (
@@ -48,6 +71,7 @@ function findEntryForDate(rawData, date) {
 }
 
 export default function HeroSection() {
+  const currentVersion = getCurrentVersion();
   const historyUrl = useBaseUrl('/data/it-history.json');
 
   // Хуки обязательно внутри компонента HeroSection!
@@ -283,7 +307,7 @@ export default function HeroSection() {
                 className="relative inline-flex h-2 w-2 rounded-full bg-[#16A34A] dark:bg-[#4ADE80]"
               />
             </span>
-            <span>ACTIVE // v0.1.0 ]</span>
+            <span>ACTIVE // v{currentVersion} ]</span>
           </span>
         </div>
       </div>
