@@ -23,7 +23,7 @@ export async function onRequest(context) {
   const {request, env, next} = context;
 
   // Когда техработы выключены — сайт работает полностью как обычно
-  if (env.MAINTENANCE_MODE !== 'true') {
+  if (env.MAINTENANCE_MODE !== 'false') {
     return next();
   }
 
