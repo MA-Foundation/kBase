@@ -42,13 +42,13 @@ jobs:
             TG_CHAT_ID,
             GH_TOKEN,
             REPO,
+            EVENT_NAME,
             CHECK_ID,
             CHECK_CONCLUSION,
             CHECK_SHA,
             CHECK_BRANCH,
             CHECK_DETAILS_URL,
             CHECK_SUMMARY,
-            EVENT_NAME,
           } = process.env;
 
           if (!TG_TOKEN || !TG_CHAT_ID) {
@@ -200,6 +200,7 @@ jobs:
               }
             } catch {}
 
+            const monthlyCount = seenCheckIds.size;
             const isManual = EVENT_NAME === 'workflow_dispatch';
             const isSuccess = isManual || CHECK_CONCLUSION === 'success';
             const statusLine = isManual
