@@ -1,18 +1,25 @@
 name: Уведомления о сборках в Telegram
 
 on:
-  deployment_status:
+  check_run:
+    types: [completed]
+  workflow_dispatch:
 
 permissions:
   contents: read
-  deployments: read
+  checks: read
 
 jobs:
   notify:
     if: >-
-      github.event.deployment_status.state == 'success' ||
-      github.event.deployment_status.state == 'failure' ||
-      github.event.deployment_status.state == 'error'
+      github.event_name == 'workflow_dispatch' ||
+      ((github.event.check_run.app.slug == 'cloudflare-pages' ||
+        github.event.check_run.app.slug == 'cloudflare-workers-and-pages' ||
+        contains(github.event.check_run.app.name, 'Cloudflare')) &&
+       (github.event.check_run.conclusion == 'success' ||
+        github.event.check_run.conclusion == 'failure' ||
+        github.event.check_run.conclusion == 'timed_out' ||
+        github.event.check_run.conclusion == 'cancelled'))
     runs-on: ubuntu-latest
     steps:
       - name: Отправка уведомления в Telegram
@@ -21,11 +28,13 @@ jobs:
           TG_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
-          DEPLOY_STATE: ${{ github.event.deployment_status.state }}
-          DEPLOY_ENV: ${{ github.event.deployment.environment }}
-          DEPLOY_REF: ${{ github.event.deployment.ref }}
-          DEPLOY_SHA: ${{ github.event.deployment.sha }}
-          DEPLOY_URL: ${{ github.event.deployment_status.environment_url || github.event.deployment_status.target_url }}
+          EVENT_NAME: ${{ github.event_name }}
+          CHECK_ID: ${{ github.event.check_run.id }}
+          CHECK_CONCLUSION: ${{ github.event.check_run.conclusion }}
+          CHECK_SHA: ${{ github.event.check_run.head_sha || github.sha }}
+          CHECK_BRANCH: ${{ github.event.check_run.check_suite.head_branch || github.ref_name }}
+          CHECK_DETAILS_URL: ${{ github.event.check_run.details_url }}
+          CHECK_SUMMARY: ${{ github.event.check_run.output.summary }}
         run: |
           node << 'EOF'
           const {
@@ -33,11 +42,13 @@ jobs:
             TG_CHAT_ID,
             GH_TOKEN,
             REPO,
-            DEPLOY_STATE,
-            DEPLOY_ENV,
-            DEPLOY_REF,
-            DEPLOY_SHA,
-            DEPLOY_URL,
+            CHECK_ID,
+            CHECK_CONCLUSION,
+            CHECK_SHA,
+            CHECK_BRANCH,
+            CHECK_DETAILS_URL,
+            CHECK_SUMMARY,
+            EVENT_NAME,
           } = process.env;
 
           if (!TG_TOKEN || !TG_CHAT_ID) {
@@ -58,13 +69,50 @@ jobs:
               .replace(/>/g, '&gt;');
 
           async function main() {
+            // Получаем основную ветку репозитория
+            let defaultBranch = 'Master';
+            try {
+              const repoRes = await fetch(`https://api.github.com/repos/${REPO}`, {
+                headers: ghHeaders,
+              });
+              if (repoRes.ok) {
+                const repoData = await repoRes.json();
+                defaultBranch = repoData.default_branch || defaultBranch;
+              }
+            } catch {}
+
+            // Определяем актуальную ветку по коммиту
+            let branchName = CHECK_BRANCH || '';
+            let isProd = false;
+            try {
+              const brRes = await fetch(
+                `https://api.github.com/repos/${REPO}/commits/${CHECK_SHA}/branches-where-head`,
+                {headers: ghHeaders}
+              );
+              if (brRes.ok) {
+                const brList = await brRes.json();
+                const names = Array.isArray(brList)
+                  ? brList.map((b) => b.name)
+                  : [];
+                if (names.includes(defaultBranch)) {
+                  branchName = defaultBranch;
+                  isProd = true;
+                } else if (names.length > 0) {
+                  branchName = names[0];
+                }
+              }
+            } catch {}
+
+            if (!isProd && branchName) {
+              isProd = branchName === defaultBranch;
+            }
+
             // Получаем автора и заголовок коммита
             let author = 'неизвестен';
-            let commitTitle = DEPLOY_SHA.slice(0, 7);
-
+            let commitTitle = (CHECK_SHA || '').slice(0, 7);
             try {
               const commitRes = await fetch(
-                `https://api.github.com/repos/${REPO}/commits/${DEPLOY_SHA}`,
+                `https://api.github.com/repos/${REPO}/commits/${CHECK_SHA}`,
                 {headers: ghHeaders}
               );
               if (commitRes.ok) {
@@ -79,56 +127,104 @@ jobs:
               }
             } catch {}
 
-            // Считаем количество сборок за текущий месяц
+            // Достаём ссылку предпросмотра из отчёта Cloudflare Pages
+            const summaryText = CHECK_SUMMARY || '';
+            const previewMatch =
+              summaryText.match(
+                /Preview URL:<\/strong><\/td><td>[\s\S]*?<a\s+href=['"]([^'"]+)['"]/i
+              ) ||
+              summaryText.match(
+                /href=['"](https:\/\/[^'"]+\.(?:pages\.dev|workers\.dev)[^'"]*)['"]/i
+              ) ||
+              summaryText.match(
+                /https:\/\/[a-z0-9.-]+\.(?:pages\.dev|workers\.dev)[^\s<)"']*/i
+              );
+            const previewUrl = previewMatch?.[1] || previewMatch?.[0] || '';
+
+            // Считаем количество сборок Cloudflare за текущий месяц
             const now = new Date();
             const monthStart = new Date(
               Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1)
             );
-            let monthlyCount = 0;
+            const sinceIso = monthStart.toISOString();
+            const seenCheckIds = new Set();
+            if (CHECK_ID) seenCheckIds.add(String(CHECK_ID));
 
-            for (let page = 1; page <= 5; page++) {
-              const depRes = await fetch(
-                `https://api.github.com/repos/${REPO}/deployments?per_page=100&page=${page}`,
+            try {
+              const branchesRes = await fetch(
+                `https://api.github.com/repos/${REPO}/branches?per_page=100`,
                 {headers: ghHeaders}
               );
-              if (!depRes.ok) break;
-              const list = await depRes.json();
-              if (!Array.isArray(list) || list.length === 0) break;
+              const branches = branchesRes.ok ? await branchesRes.json() : [];
+              const shas = new Set([CHECK_SHA]);
 
-              let reachedPrevMonth = false;
-              for (const dep of list) {
-                if (new Date(dep.created_at) >= monthStart) {
-                  monthlyCount++;
-                } else {
-                  reachedPrevMonth = true;
-                  break;
+              for (const b of Array.isArray(branches) ? branches : []) {
+                const cRes = await fetch(
+                  `https://api.github.com/repos/${REPO}/commits?sha=${encodeURIComponent(
+                    b.name
+                  )}&since=${sinceIso}&per_page=100`,
+                  {headers: ghHeaders}
+                );
+                if (!cRes.ok) continue;
+                const commits = await cRes.json();
+                for (const c of Array.isArray(commits) ? commits : []) {
+                  if (c.sha) shas.add(c.sha);
                 }
               }
-              if (reachedPrevMonth || list.length < 100) break;
-            }
 
-            const isSuccess = DEPLOY_STATE === 'success';
-            const statusLine = isSuccess
-              ? '✅ <b>Сборка завершена</b>'
-              : '❌ <b>Ошибка сборки</b>';
+              const shaList = [...shas];
+              for (let i = 0; i < shaList.length; i += 10) {
+                const batch = shaList.slice(i, i + 10);
+                await Promise.all(
+                  batch.map(async (sha) => {
+                    const crRes = await fetch(
+                      `https://api.github.com/repos/${REPO}/commits/${sha}/check-runs?per_page=100`,
+                      {headers: ghHeaders}
+                    );
+                    if (!crRes.ok) return;
+                    const crData = await crRes.json();
+                    for (const cr of crData.check_runs || []) {
+                      const slug = cr.app?.slug || '';
+                      const appName = cr.app?.name || '';
+                      const isCf =
+                        slug === 'cloudflare-pages' ||
+                        slug === 'cloudflare-workers-and-pages' ||
+                        appName.includes('Cloudflare');
+                      const ts = cr.started_at || cr.completed_at;
+                      if (isCf && ts && new Date(ts) >= monthStart) {
+                        seenCheckIds.add(String(cr.id));
+                      }
+                    }
+                  })
+                );
+              }
+            } catch {}
 
-            const envRu =
-              DEPLOY_ENV === 'Production'
-                ? 'Основной сайт'
-                : DEPLOY_ENV === 'Preview'
-                  ? 'Предпросмотр'
-                  : DEPLOY_ENV || 'Pages';
+            const isManual = EVENT_NAME === 'workflow_dispatch';
+            const isSuccess = isManual || CHECK_CONCLUSION === 'success';
+            const statusLine = isManual
+              ? '✅ <b>Сборка завершена (тест)</b>'
+              : isSuccess
+                ? '✅ <b>Сборка завершена</b>'
+                : '❌ <b>Ошибка сборки</b>';
+
+            const envRu = isProd ? 'Основной сайт' : 'Предпросмотр';
+            const targetUrl = isSuccess
+              ? isProd
+                ? 'https://k-base.maf.us.ci'
+                : previewUrl || CHECK_DETAILS_URL
+              : CHECK_DETAILS_URL;
 
             const lines = [
               `${statusLine} (${esc(envRu)})`,
               '',
-              `🌿 <b>Ветка:</b> <code>${esc(DEPLOY_REF)}</code>`,
+              `🌿 <b>Ветка:</b> <code>${esc(branchName || 'неизвестна')}</code>`,
               `👤 <b>Автор:</b> ${esc(author)}`,
               `💬 <b>Коммит:</b> ${esc(commitTitle)}`,
             ];
 
-            if (DEPLOY_URL) {
-              lines.push(`🔗 <b>Ссылка:</b> ${esc(DEPLOY_URL)}`);
+            if (targetUrl) {
+              lines.push(`🔗 <b>Ссылка:</b> ${esc(targetUrl)}`);
             }
 
             lines.push('', `📊 <b>Сборок за месяц:</b> ${monthlyCount} / 500`);
